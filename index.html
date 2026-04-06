@@ -1,1 +1,649 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Puja Bangsa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0a0f1e;
+            --navy2: #111827;
+            --accent: #3b82f6;
+            --accent2: #60a5fa;
+            --gold: #f59e0b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --card: #131c2e;
+            --border: rgba(59, 130, 246, 0.2);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(59, 130, 246, 0.08);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(245, 158, 11, 0.06);
+            bottom: 200px;
+            left: -150px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 60px 24px 0;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            border: 0.5px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 14px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .hero {
+            margin-bottom: 80px;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            color: var(--accent2);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 520px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .section-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 0.5px;
+            background: var(--border);
+        }
+
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 80px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 0.5px solid var(--border);
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .card-accent {
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent), #7c3aed);
+            flex-shrink: 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .card-body {
+            padding: 28px 28px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .card-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent2);
+            opacity: 0.6;
+            letter-spacing: 0.1em;
+        }
+
+        .card-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+            border: 0.5px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-purple {
+            background: rgba(124, 58, 237, 0.12);
+            color: #a78bfa;
+            border: 0.5px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .badge-amber {
+            background: rgba(245, 158, 11, 0.12);
+            color: #fbbf24;
+            border: 0.5px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            border: 0.5px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .card-features {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .feature-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .card-img-col {
+            width: 220px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            background: #0d1525;
+        }
+
+        .card-img-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top left;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .card-img-col img {
+            opacity: 0.9;
+        }
+
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--card) 0%, transparent 40%);
+        }
+
+        .card-full {
+            grid-template-columns: 1fr;
+        }
+
+        .card-full .card-img-col {
+            width: 100%;
+            height: 160px;
+        }
+
+        .card-full .img-overlay {
+            background: linear-gradient(180deg, transparent 0%, var(--card) 80%);
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .tech {
+            font-size: 11px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 3px 8px;
+        }
+
+        .arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 0.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 14px;
+            transition: background 0.2s, color 0.2s;
+            align-self: flex-end;
+        }
+
+        .project-card:hover .arrow {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            margin-bottom: 80px;
+        }
+
+        @media(max-width:600px) {
+            .bottom-row {
+                grid-template-columns: 1fr;
+            }
+
+            .card-img-col {
+                display: none;
+            }
+
+            .card-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            border-top: 0.5px solid var(--border);
+            padding: 40px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: gap;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grain"></div>
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <header>
+        <div class="header-top">
+            <div class="logo">Portofolio</div>
+            <div class="status-pill"><span class="dot"></span> Tersedia untuk proyek baru</div>
+        </div>
+        <div class="hero">
+            <div class="hero-tag">Full-Stack Developer &amp; System Integrator</div>
+            <h1 class="hero-title">Membangun sistem<br>yang <span>berdampak nyata</span></h1>
+            <p class="hero-desc">Berpengalaman dalam pengembangan aplikasi pemerintahan, sistem informasi, kustomisasi
+                platform ITSM, dan solusi bisnis berbasis web &amp; mobile.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-label">Proyek pilihan</div>
+        <div class="projects">
+            <div class="project-card" style="margin-bottom:2px;">
+                <div class="card-inner">
+                    <div class="card-body">
+                        <div class="card-header">
+                            <span class="card-num">01</span>
+                            <div class="card-badges">
+                                <span class="badge badge-blue">Web App</span>
+                                <span class="badge badge-purple">GIS / Peta</span>
+                                <span class="badge badge-amber">Pemerintahan</span>
+                            </div>
+                        </div>
+                        <div class="card-title">SADEWA ESDM — Sistem Perizinan Pertambangan</div>
+                        <div class="card-desc">Pengembangan fitur laporan RKAB dan peta interaktif untuk sistem
+                            perizinan tambang. Dashboard menampilkan 1.268 Izin Usaha Pertambangan, 1.148 data
+                            perusahaan, serta data IUJP dan IUP secara terpadu.</div>
+                        <div class="card-features">
+                            <div class="feature-item"><span class="feature-dot"></span>Penambahan fitur laporan RKAB
+                                terintegrasi</div>
+                            <div class="feature-item"><span class="feature-dot"></span>Fitur Map dengan filter layer:
+                                Penetapan WIUP, IUP Eksplorasi, IUP Operasi Produksi</div>
+                            <div class="feature-item"><span class="feature-dot"></span>Identifikasi dan perbaikan bug
+                                pada modul perizinan</div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech">Laravel</span><span class="tech">Leaflet.js</span><span
+                                class="tech">GeoJSON</span><span class="tech">MySQL</span><span
+                                class="tech">Bootstrap</span>
+                        </div>
+                        <div class="arrow">↗</div>
+                    </div>
+                    <div class="card-img-col" style="width:200px;">
+                        <img src="./img/sadewa.webp"
+                            alt="SADEWA ESDM">
+                        <div class="img-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" style="margin-bottom:2px;">
+                <div class="card-inner">
+                    <div class="card-body">
+                        <div class="card-header">
+                            <span class="card-num">02</span>
+                            <div class="card-badges">
+                                <span class="badge badge-green">Mobile App</span>
+                                <span class="badge badge-blue">Maintenance</span>
+                            </div>
+                        </div>
+                        <div class="card-title">Primasen — Aplikasi Presensi Karyawan</div>
+                        <div class="card-desc">Maintenance dan pengembangan lanjutan aplikasi absensi mobile untuk
+                            manajemen kehadiran karyawan. Aplikasi mengelola proses check-in, check-out, lembur, izin,
+                            dan laporan bulanan secara real-time.</div>
+                        <div class="card-features">
+                            <div class="feature-item"><span class="feature-dot"></span>Refactoring kode dan optimasi
+                                performa</div>
+                            <div class="feature-item"><span class="feature-dot"></span>Perbaikan bug pada alur
+                                Check-In/Out dan Over-Time</div>
+                            <div class="feature-item"><span class="feature-dot"></span>Peningkatan stabilitas modul
+                                laporan dan pengaturan</div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech">Flutter</span><span class="tech">Dart</span><span class="tech">REST
+                                API</span><span class="tech">Android</span>
+                        </div>
+                        <div class="arrow">↗</div>
+                    </div>
+                    <div class="card-img-col" style="width:160px;">
+                        <img src="./img/primasen.webp"
+                            alt="Primasen" style="object-position:center top;">
+                        <div class="img-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-row">
+
+            <div class="project-card">
+                <div class="card-inner card-full">
+                    <div class="card-img-col" style="width:100%;height:140px;">
+                        <img src="./img/itsm.webp"
+                            alt="ITSM iTop">
+                        <div class="img-overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header">
+                            <span class="card-num">03</span>
+                            <div class="card-badges">
+                                <span class="badge badge-purple">ITSM</span>
+                                <span class="badge badge-amber">Custom</span>
+                            </div>
+                        </div>
+                        <div class="card-title">iTop Combodo — Kustomisasi ITSM</div>
+                        <div class="card-desc">Kustomisasi platform IT Service Management iTop untuk HK Bhirawa,
+                            mencakup redesign tampilan, penambahan field khusus, dan pengembangan fitur baru sesuai
+                            kebutuhan operasional IT perusahaan.</div>
+                        <div class="card-features">
+                            <div class="feature-item"><span class="feature-dot"></span>Redesign UI halaman login &amp;
+                                modul utama</div>
+                            <div class="feature-item"><span class="feature-dot"></span>Penambahan field dan fitur kustom
+                            </div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech">PHP</span><span class="tech">iTop</span><span
+                                class="tech">Combodo</span><span class="tech">MySQL</span>
+                        </div>
+                        <div class="arrow">↗</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-inner card-full">
+                    <div class="card-img-col" style="width:100%;height:140px;">
+                        <img src="./img/pdam.webp"
+                            alt="PDAM CRM">
+                        <div class="img-overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header">
+                            <span class="card-num">04</span>
+                            <div class="card-badges">
+                                <span class="badge badge-green">CRM</span>
+                                <span class="badge badge-blue">Billing</span>
+                            </div>
+                        </div>
+                        <div class="card-title">PDAM CRM &amp; Billing — Modul Cater</div>
+                        <div class="card-desc">Pembangunan fitur persiapan petugas cater pada sistem CRM &amp; billing
+                            PDAM. Sistem digital terpadu untuk mengelola pelanggan, tagihan, dan operasional perusahaan
+                            air minum daerah.</div>
+                        <div class="card-features">
+                            <div class="feature-item"><span class="feature-dot"></span>Manajemen zona, bendel, dan DPA
+                            </div>
+                            <div class="feature-item"><span class="feature-dot"></span>Penjadwalan otomatis petugas
+                                cater</div>
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech">Laravel</span><span class="tech">Vue.js</span><span
+                                class="tech">PostgreSQL</span><span class="tech">CI/CD</span>
+                        </div>
+                        <div class="arrow">↗</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-text">Dibuat dengan <span style="color:#ef4444;">♥</span> — 2025</div>
+        <div class="footer-name">Full-Stack Developer</div>
+    </footer>
+</body>
+
+</html>
